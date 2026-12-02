@@ -9,7 +9,7 @@ by step: 01-invite.png, 02-signup.png, 03-setup-step-1.png ...
 
 Writes contact-sheet.html next to the shots (images are linked, not copied).
 --pdf also prints it to contact-sheet.pdf with headless Chrome or Chromium if one is found.
-Images whose names contain FAIL are outlined in red; a summary line counts them.
+Images whose names contain FAIL (upper case) are outlined in red; a summary line counts them.
 Standard library only.
 """
 import argparse, html, os, shutil, subprocess, sys
@@ -53,7 +53,7 @@ def main():
 
     out = os.path.abspath(a.out or os.path.join(folder, "contact-sheet.html"))
     rel = os.path.relpath(folder, os.path.dirname(out))
-    fails = [s for s in shots if "fail" in s.lower()]
+    fails = [s for s in shots if "FAIL" in s]  # upper case only, so "payment-failed-page.png" is not a failure
     cells = []
     for s in shots:
         src = html.escape(os.path.join(rel, s).replace(os.sep, "/"))
@@ -78,6 +78,7 @@ figcaption {{ font-size: 12px; margin-top: 4px; }}
 <div class="grid">
 {chr(10).join(cells)}
 </div></body></html>"""
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as f:
         f.write(page)
     print(f"{out}  ({len(shots)} screens, {len(fails)} FAIL)")

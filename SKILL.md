@@ -21,7 +21,7 @@ Not for a pure back-end change with no user path. Even then, run steps 1 and 2 i
 - A way to create a brand-new account: an invite link, a signup page, a test email inbox (a plus-address such as `you+gate17@example.com` works on most providers).
 - A real browser you can script: Playwright, Puppeteer, or the gstack browse tool.
 - The list of screens a new user should reach, by plan type (trial, paid, free, lifetime, admin).
-- `scripts/contact_sheet.py` from this skill (Python 3, standard library).
+- `scripts/contact_sheet.py` from this skill (Python 3, standard library; `--pdf` also needs Google Chrome or Chromium).
 
 ## Method
 
@@ -141,4 +141,4 @@ Example: release 2.4.0 of a web app with trial and paid plans.
 - Deploy record: rollback id, live-versus-branch check result, migration checks, post-deploy page checks.
 - The release note: which screens change, for whom, and what waits for the next release.
 
-Related: `verify-before-claim` for the general habit of evidence before claims, and the `ui-change-pipeline` skill for the design checks that come before a release.
+Related: [`verify-before-claim`](https://github.com/vishant-art/verify-before-claim) for the general habit of evidence before claims, and the [`ui-change-pipeline`](https://github.com/vishant-art/ui-change-pipeline) skill for the design checks that come before a release.
